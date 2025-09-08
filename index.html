@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aric Lanka Entertainment | Sri Lankan Community Events in Malaysia</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;color:#333}
+    /* Header */
+    .header{background:linear-gradient(135deg,#d4af37 0%,#228B22 100%);color:#fff;padding:1rem 0;position:fixed;width:100%;top:0;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+    .nav-container{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:0 20px}
+    .logo{font-size:1.6rem;font-weight:800;display:flex;align-items:center;gap:10px;white-space:nowrap}
+    .nav-menu{display:flex;list-style:none;gap:30px}
+    .nav-menu a{color:#fff;text-decoration:none;font-weight:500;transition:.3s;padding:8px 15px;border-radius:5px}
+    .nav-menu a:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+    .mobile-menu{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer}
+    /* Hero */
+    .hero{background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 600%22><rect fill=%22%23FF6B35%22 width=%221200%22 height=%22600%22/><circle fill=%22%23F7931E%22 cx=%22300%22 cy=%22150%22 r=%2280%22/><circle fill=%22%23FFD23F%22 cx=%22900%22 cy=%22400%22 r=%22120%22/><polygon fill=%22%23FF6B35%22 points=%22600,100 650,200 550,200%22/></svg>');background-size:cover;background-position:center;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;margin-top:70px}
+    .hero-content h1{font-size:3.5rem;margin-bottom:20px;text-shadow:2px 2px 4px rgba(0,0,0,.5)}
+    .hero-content p{font-size:1.2rem;margin-bottom:30px;max-width:720px}
+    .cta-buttons{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+    .btn{padding:15px 30px;border:none;border-radius:8px;font-size:1.05rem;font-weight:700;cursor:pointer;transition:.3s;text-decoration:none;display:inline-block}
+    .btn-primary{background:#FF6B35;color:#fff}
+    .btn-primary:hover{background:#E55A2B;transform:translateY(-3px);box-shadow:0 5px 15px rgba(255,107,53,.4)}
+    .btn-secondary{background:transparent;color:#fff;border:2px solid #fff}
+    .btn-secondary:hover{background:#fff;color:#333}
+    /* Sections */
+    .upcoming-events{padding:80px 20px;background:#f8f9fa}
+    .container{max-width:1200px;margin:0 auto}
+    .section-title{text-align:center;font-size:2.5rem;margin-bottom:20px;color:#2c3e50}
+    .section-subtitle{text-align:center;font-size:1.05rem;color:#666;margin-bottom:40px}
+    .events-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px;margin-bottom:40px}
+    .event-card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08);transition:.3s;cursor:pointer;position:relative}
+    .event-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,.12)}
+    .event-image{height:200px;background:linear-gradient(45deg,#FF6B35,#F7931E);display:flex;align-items:center;justify-content:center;color:#fff;font-size:3rem;position:relative}
+    .event-date{position:absolute;top:15px;right:15px;background:rgba(0,0,0,.7);color:#fff;padding:8px 12px;border-radius:8px;font-size:.9rem;font-weight:700}
+    .event-content{padding:24px}
+    .event-title{font-size:1.25rem;font-weight:800;margin-bottom:10px;color:#2c3e50}
+    .event-details{display:flex;flex-direction:column;gap:8px;margin-bottom:15px;color:#666;font-size:.95rem}
+    .event-description{color:#666;margin-bottom:16px;line-height:1.5}
+    .event-price{font-size:1.15rem;font-weight:800;color:#FF6B35;margin-bottom:12px}
+    .filter-section{text-align:center;margin-bottom:30px}
+    .filter-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .filter-btn{padding:10px 18px;border:2px solid #ddd;background:#fff;border-radius:25px;cursor:pointer;transition:.3s;font-weight:600}
+    .filter-btn:hover,.filter-btn.active{background:#FF6B35;color:#fff;border-color:#FF6B35}
+    /* Gallery */
+    .gallery-section{padding:80px 20px;background:#fff}
+    .gallery-wrapper{position:relative}
+    .gallery-carousel{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;border-radius:16px}
+    .gallery-carousel::-webkit-scrollbar{display:none}
+    .gallery-item{scroll-snap-align:center;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+    .gallery-item img{width:100%;height:420px;object-fit:cover;display:block}
+    .gallery-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5);color:#fff;border:0;width:44px;height:44px;border-radius:50%;cursor:pointer;z-index:10;display:grid;place-items:center}
+    .gallery-nav.prev{left:10px}.gallery-nav.next{right:10px}
+    .gallery-dots{display:flex;justify-content:center;gap:10px;margin-top:14px}
+    .gallery-dots button{width:10px;height:10px;border-radius:50%;border:0;background:#ddd;cursor:pointer}
+    .gallery-dots button.active{background:#FF6B35}
+    /* Pricing */
+    .pricing-section{padding:80px 20px;background:#f8f9fa}
+    .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+    .pricing-card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.08);position:relative;transition:.3s}
+    .pricing-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,.12)}
+    .pricing-card .price{font-size:2rem;color:#FF6B35;margin:6px 0 14px;font-weight:800}
+    .pricing-features{list-style:none;color:#555;display:grid;gap:8px;margin:0 0 16px;padding:0}
+    .pricing-card.featured{border:2px solid #FF6B35}
+    .pricing-card .badge{position:absolute;top:-12px;right:16px;background:#FF6B35;color:#fff;padding:6px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
+    .pricing-note{text-align:center;margin-top:16px;color:#666}
+    /* Team */
+    .team-section{padding:80px 20px;background:#fff}
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+    .team-card{background:#fff;border-radius:16px;padding:20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+    .team-card img{width:140px;height:140px;border-radius:50%;object-fit:cover;margin-bottom:12px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+    .team-card .role{color:#FF6B35;font-weight:700;margin:4px 0 6px}
+    .team-card .bio{color:#666;font-size:.95rem}
+    /* Equipment */
+    .equipment-section{padding:80px 20px;background:#f8f9fa}
+    .equipment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+    .equipment-card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+    .equipment-card i{font-size:2rem;color:#228B22;margin-bottom:8px}
+    .equipment-card .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:10px 0 0}
+    .equipment-card .tags li{background:#eef6ee;color:#228B22;padding:6px 10px;border-radius:999px;font-size:.8rem}
+    /* About & Footer */
+    .about-section{padding:80px 20px;background:#fff}
+    .about-content{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+    .about-text h2{font-size:2.2rem;margin-bottom:20px;color:#2c3e50}
+    .about-text p{font-size:1.05rem;line-height:1.7;color:#666;margin-bottom:15px}
+    .about-image{height:300px;background:linear-gradient(45deg,#d4af37,#228B22);border-radius:15px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:4rem}
+    .footer{background:#2c3e50;color:#fff;padding:40px 20px 20px}
+    .footer-content{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px}
+    .footer-section h3{margin-bottom:20px;color:#F7931E}
+    .footer-section p,.footer-section a{color:#bbb;text-decoration:none;margin-bottom:10px;display:block}
+    .footer-section a:hover{color:#F7931E}
+    .social-links{display:flex;gap:15px;margin-top:15px}
+    .social-links a{width:40px;height:40px;background:#F7931E;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:.3s}
+    .social-links a:hover{background:#FF6B35;transform:translateY(-3px)}
+    .footer-bottom{text-align:center;margin-top:30px;padding-top:20px;border-top:1px solid #444;color:#bbb}
+    /* Responsive */
+    @media (max-width:768px){
+      .nav-menu{display:none;position:absolute;top:100%;left:0;width:100%;background:linear-gradient(135deg,#d4af37 0%,#228B22 100%);flex-direction:column;padding:20px;gap:10px}
+      .nav-menu.active{display:flex}
+      .mobile-menu{display:block}
+      .hero-content h1{font-size:2.5rem}
+      .about-content{grid-template-columns:1fr}
+      .events-grid{grid-template-columns:1fr}
+      .cta-buttons{flex-direction:column;align-items:center}
+      .filter-buttons{flex-direction:column;align-items:center}
+      .gallery-item img{height:240px}
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="nav-container">
+      <div class="logo"><i class="fas fa-calendar-alt"></i> Aric Lanka Entertainment</div>
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#equipment">Equipment</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="mobile-menu" id="mobile-menu"><i class="fas fa-bars"></i></button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>🇱🇰 Sri Lankan Events in Malaysia</h1>
+      <p>Connect with your culture through music, movies, and community celebrations. Experience the warmth of home away from home.</p>
+      <div class="cta-buttons">
+        <a href="#events" class="btn btn-primary">View Upcoming Events</a>
+        <a href="#about" class="btn btn-secondary">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="upcoming-events" id="events">
+    <div class="container">
+      <h2 class="section-title">Upcoming Events</h2>
+      <p class="section-subtitle">Don't miss these amazing Sri Lankan cultural experiences</p>
+      <div class="filter-section">
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">All Events</button>
+          <button class="filter-btn" data-filter="music">Music</button>
+          <button class="filter-btn" data-filter="movie">Movies</button>
+          <button class="filter-btn" data-filter="cultural">Cultural</button>
+          <button class="filter-btn" data-filter="food">Food</button>
+        </div>
+      </div>
+
+      <div class="events-grid" id="events-grid">
+        <div class="event-card" data-category="music">
+          <div class="event-image">
+            <i class="fas fa-music"></i><div class="event-date">Dec 15</div>
+          </div>
+          <div class="event-content">
+            <h3 class="event-title">Sinhala Music Night</h3>
+            <div class="event-details">
+              <span><i class="fas fa-map-marker-alt"></i> Kuala Lumpur Convention Centre</span>
+              <span><i class="fas fa-clock"></i> 7:00 PM - 11:00 PM</span>
+              <span><i class="fas fa-users"></i> 500+ attendees expected</span>
+            </div>
+            <p class="event-description">An evening of traditional and contemporary Sinhala music featuring top artists from Sri Lanka.</p>
+            <div class="event-price">From RM 45</div>
+            <button class="btn btn-primary" onclick="openBookingModal('Sinhala Music Night')">Book Now</button>
+          </div>
+        </div>
+
+        <div class="event-card" data-category="movie">
+          <div class="event-image">
+            <i class="fas fa-film"></i><div class="event-date">Dec 22</div>
+          </div>
+          <div class="event-content">
+            <h3 class="event-title">Classic Sinhala Cinema Night</h3>
+            <div class="event-details">
+              <span><i class="fas fa-map-marker-alt"></i> GSC Pavilion KL</span>
+              <span><i class="fas fa-clock"></i> 2:00 PM - 6:00 PM</span>
+              <span><i class="fas fa-users"></i> 200+ attendees expected</span>
+            </div>
+            <p class="event-description">Screening of beloved classic Sinhala films with English subtitles for the whole family.</p>
+            <div class="event-price">From RM 25</div>
+            <button class="btn btn-primary" onclick="openBookingModal('Classic Sinhala Cinema Night')">Book Now</button>
+          </div>
+        </div>
+
+        <div class="event-card" data-category="cultural">
+          <div class="event-image">
+            <i class="fas fa-masks-theater"></i><div class="event-date">Jan 5</div>
+          </div>
+          <div class="event-content">
+            <h3 class="event-title">Traditional Dance Festival</h3>
+            <div class="event-details">
+              <span><i class="fas fa-map-marker-alt"></i> Plenary Hall, KL</span>
+              <span><i class="fas fa-clock"></i> 6:00 PM - 9:00 PM</span>
+              <span><i class="fas fa-users"></i> 300+ attendees expected</span>
+            </div>
+            <p class="event-description">Experience the beauty of Kandyan, Low Country, and Sabaragamuwa traditional dances.</p>
+            <div class="event-price">From RM 35</div>
+            <button class="btn btn-primary" onclick="openBookingModal('Traditional Dance Festival')">Book Now</button>
+          </div>
+        </div>
+
+        <div class="event-card" data-category="food">
+          <div class="event-image">
+            <i class="fas fa-utensils"></i><div class="event-date">Jan 12</div>
+          </div>
+          <div class="event-content">
+            <h3 class="event-title">Sri Lankan Food Festival</h3>
+            <div class="event-details">
+              <span><i class="fas fa-map-marker-alt"></i> Sunway Pyramid</span>
+              <span><i class="fas fa-clock"></i> 11:00 AM - 8:00 PM</span>
+              <span><i class="fas fa-users"></i> 1000+ attendees expected</span>
+            </div>
+            <p class="event-description">Taste authentic Sri Lankan cuisine from various regions. Cooking demonstrations included!</p>
+            <div class="event-price">From RM 20</div>
+            <button class="btn btn-primary" onclick="openBookingModal('Sri Lankan Food Festival')">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Event Gallery Carousel -->
+  <section class="gallery-section" id="gallery">
+    <div class="container">
+      <h2 class="section-title">Event Gallery</h2>
+      <p class="section-subtitle">Memorable moments from our past events</p>
+      <div class="gallery-wrapper">
+        <button class="gallery-nav prev" aria-label="Previous">&#10094;</button>
+        <div class="gallery-carousel" id="galleryCarousel">
+          <div class="gallery-item"><img src="https://picsum.photos/seed/auric1/1200/700" alt="Event 1"></div>
+          <div class="gallery-item"><img src="https://picsum.photos/seed/auric2/1200/700" alt="Event 2"></div>
+          <div class="gallery-item"><img src="https://picsum.photos/seed/auric3/1200/700" alt="Event 3"></div>
+          <div class="gallery-item"><img src="https://picsum.photos/seed/auric4/1200/700" alt="Event 4"></div>
+          <div class="gallery-item"><img src="https://picsum.photos/seed/auric5/1200/700" alt="Event 5"></div>
+        </div>
+        <button class="gallery-nav next" aria-label="Next">&#10095;</button>
+      </div>
+      <div class="gallery-dots" id="galleryDots" aria-label="Gallery Pagination"></div>
+    </div>
+  </section>
+
+  <!-- Service Pricing Tables -->
+  <section class="pricing-section" id="pricing">
+    <div class="container">
+      <h2 class="section-title">Our Services & Packages</h2>
+      <p class="section-subtitle">Transparent rates tailored for events of any size</p>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Basic</h3>
+          <p class="price">RM 999</p>
+          <ul class="pricing-features">
+            <li>Venue setup & coordination</li>
+            <li>Basic sound system</li>
+            <li>Up to 2 support staff</li>
+            <li>Event day supervision</li>
+          </ul>
+          <button class="btn btn-primary" onclick="openBookingModal('Basic Package')">Book Basic</button>
+        </div>
+        <div class="pricing-card featured">
+          <div class="badge">Popular</div>
+          <h3>Premium</h3>
+          <p class="price">RM 1,999</p>
+          <ul class="pricing-features">
+            <li>Full event management</li>
+            <li>Pro lighting & sound</li>
+            <li>Photography & videography</li>
+            <li>Up to 5 support staff</li>
+          </ul>
+          <button class="btn btn-primary" onclick="openBookingModal('Premium Package')">Book Premium</button>
+        </div>
+        <div class="pricing-card">
+          <h3>Elite</h3>
+          <p class="price">RM 3,499</p>
+          <ul class="pricing-features">
+            <li>End-to-end planning</li>
+            <li>Stage design & LED wall</li>
+            <li>Live streaming setup</li>
+            <li>Dedicated showcaller</li>
+          </ul>
+          <button class="btn btn-primary" onclick="openBookingModal('Elite Package')">Book Elite</button>
+        </div>
+      </div>
+      <p class="pricing-note">Custom packages available for concerts, cultural shows, and corporate events. Contact us for a quote.</p>
+    </div>
+  </section>
+
+  <!-- Team Member Profiles -->
+  <section class="team-section" id="team">
+    <div class="container">
+      <h2 class="section-title">Meet Our Team</h2>
+      <p class="section-subtitle">Experienced professionals making every event unforgettable</p>
+      <div class="team-grid">
+        <div class="team-card">
+          <img src="https://picsum.photos/seed/auric-team1/400/400" alt="Event Director portrait">
+          <h3>Amal Perera</h3>
+          <p class="role">Event Director</p>
+          <p class="bio">Leads planning & operations with 10+ years across concerts and festivals.</p>
+        </div>
+        <div class="team-card">
+          <img src="https://picsum.photos/seed/auric-team2/400/400" alt="Creative Lead portrait">
+          <h3>Nadeesha Silva</h3>
+          <p class="role">Creative Lead</p>
+          <p class="bio">Branding, stage aesthetics, and experience design for culturally rich events.</p>
+        </div>
+        <div class="team-card">
+          <img src="https://picsum.photos/seed/auric-team3/400/400" alt="Tech & AV Lead portrait">
+          <h3>Kasun Jay</h3>
+          <p class="role">Tech & AV Lead</p>
+          <p class="bio">Audio, lighting, and streaming wizard ensuring flawless showtime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipment Showcase -->
+  <section class="equipment-section" id="equipment">
+    <div class="container">
+      <h2 class="section-title">Our Equipment</h2>
+      <p class="section-subtitle">Pro-grade gear for crystal-clear sound, cinematic visuals, and dramatic lighting</p>
+      <div class="equipment-grid">
+        <div class="equipment-card">
+          <i class="fas fa-volume-up"></i>
+          <h3>Audio</h3>
+          <p>Line array speakers, subwoofers, digital mixers, and wireless mics.</p>
+          <ul class="tags"><li>Line Array</li><li>Digital Mixer</li><li>UHF Mics</li></ul>
+        </div>
+        <div class="equipment-card">
+          <i class="fas fa-lightbulb"></i>
+          <h3>Lighting</h3>
+          <p>Moving heads, LED pars, hazers, and programmable light shows.</p>
+          <ul class="tags"><li>DMX</li><li>RGBW</li><li>Gobos</li></ul>
+        </div>
+        <div class="equipment-card">
+          <i class="fas fa-video"></i>
+          <h3>Video</h3>
+          <p>4K cameras, switchers, LED walls, and multi-cam live streaming.</p>
+          <ul class="tags"><li>4K</li><li>Switcher</li><li>LED Wall</li></ul>
+        </div>
+        <div class="equipment-card">
+          <i class="fas fa-bolt"></i>
+          <h3>Power & Rigging</h3>
+          <p>Silent generators, truss systems, and safe power distribution.</p>
+          <ul class="tags"><li>Truss</li><li>Breakers</li><li>Cable Mgmt</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+          <h2>Bringing Sri Lanka to Malaysia</h2>
+          <p>We are dedicated to preserving and celebrating Sri Lankan culture within the Malaysian community. Our events bring together families and friends to experience the rich traditions, music, cinema, and cuisine of our beautiful island nation.</p>
+          <p>From traditional Kandyan dances to contemporary Sinhala music concerts, classic cinema screenings to authentic food festivals - we create spaces where the Sri Lankan diaspora can connect, celebrate, and pass on our cultural heritage to the next generation.</p>
+          <p>Join our growing community of over 10,000 Sri Lankans living in Malaysia!</p>
+        </div>
+        <div class="about-image"><i class="fas fa-heart"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Aric Lanka Entertainment</h3>
+<p>Connecting Sri Lankan hearts across Malaysia through cultural celebrations and community events.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Info</h3>
+        <a href="mailto:info@lankaeventsmy.com">info@lankaeventsmy.com</a>
+        <a href="tel:+60123456789">+60 12 345 6789</a>
+        <p>Kuala Lumpur, Malaysia</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <a href="#events">Upcoming Events</a>
+        <a href="#about">About Us</a>
+        <a href="#gallery">Event Gallery</a>
+        <a href="#">Community</a>
+      </div>
+      <div class="footer-section">
+        <h3>Event Categories</h3>
+        <a href="#">Music Concerts</a>
+        <a href="#">Movie Screenings</a>
+        <a href="#">Cultural Shows</a>
+        <a href="#">Food Festivals</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Aric Lanka Entertainment. All rights reserved.</p>
+
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal" class="modal" style="display:none;position:fixed;z-index:2000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.5);backdrop-filter:blur(5px)">
+    <div class="modal-content" style="background:#fff;margin:5% auto;padding:30px;border-radius:15px;width:90%;max-width:500px;position:relative">
+      <span class="close" onclick="closeBookingModal()" style="position:absolute;top:15px;right:20px;font-size:2rem;cursor:pointer;color:#999">&times;</span>
+      <h2>Book Event</h2>
+      <form id="bookingForm">
+        <div style="margin-bottom:15px">
+          <label style="display:block;margin-bottom:5px;font-weight:bold">Event:</label>
+          <input type="text" id="eventName" readonly style="width:100%;padding:10px;border:1px solid #ddd;border-radius:5px;background:#f9f9f9">
+        </div>
+        <div style="margin-bottom:15px">
+          <label style="display:block;margin-bottom:5px;font-weight:bold">Full Name:</label>
+          <input type="text" id="fullName" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:5px">
+        </div>
+        <div style="margin-bottom:15px">
+          <label style="display:block;margin-bottom:5px;font-weight:bold">Email:</label>
+          <input type="email" id="email" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:5px">
+        </div>
+        <div style="margin-bottom:15px">
+          <label style="display:block;margin-bottom:5px;font-weight:bold">Phone:</label>
+          <input type="tel" id="phone" required style="width:100%;padding:10px;border:1px solid #ddd;border-radius:5px">
+        </div>
+        <div style="margin-bottom:15px">
+          <label style="display:block;margin-bottom:5px;font-weight:bold">Number of Tickets:</label>
+          <select id="tickets" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:5px">
+            <option value="1">1 Ticket</option>
+            <option value="2">2 Tickets</option>
+            <option value="3">3 Tickets</option>
+            <option value="4">4 Tickets</option>
+            <option value="5">5+ Tickets</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Submit Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    document.getElementById('mobile-menu').addEventListener('click', function() {
+      const navMenu = document.getElementById('nav-menu');
+      navMenu.classList.toggle('active');
+    });
+
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if(href && href.length>1){
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+        }
+      });
+    });
+
+    // Event filtering with animation
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const eventCards = document.querySelectorAll('.event-card');
+    filterButtons.forEach(button => {
+      button.addEventListener('click', function(){
+        const filter = this.getAttribute('data-filter');
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+        eventCards.forEach((card, idx) => {
+          card.style.transition='all .5s ease';
+          card.style.transform='scale(.9)';
+          card.style.opacity='0';
+          setTimeout(()=>{
+            const show = (filter==='all' || card.getAttribute('data-category')===filter);
+            card.style.display = show ? 'block' : 'none';
+            if(show){ setTimeout(()=>{card.style.transform='scale(1)';card.style.opacity='1';}, 50); }
+          }, idx*80);
+        });
+      });
+    });
+
+    // Booking modal functions
+    function openBookingModal(eventName){
+      document.getElementById('eventName').value = eventName;
+      document.getElementById('bookingModal').style.display = 'block';
+    }
+    function closeBookingModal(){ document.getElementById('bookingModal').style.display='none'; document.getElementById('bookingForm').reset(); }
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('fullName').value;
+      const eventName = document.getElementById('eventName').value;
+      alert(`Thank you ${name}! Your booking for "${eventName}" has been received.`);
+      closeBookingModal();
+    });
+
+    // ===== Simple Gallery Carousel (scroll-snap based) =====
+    (function initGalleryCarousel(){
+      const track = document.getElementById('galleryCarousel');
+      const dots = document.getElementById('galleryDots');
+      if(!track || !dots) return;
+
+      const items = Array.from(track.children);
+      const total = items.length;
+
+      // Build dots
+      for(let i=0;i<total;i++){
+        const b = document.createElement('button');
+        b.setAttribute('aria-label','Go to slide ' + (i+1));
+        b.addEventListener('click', ()=> scrollToIndex(i));
+        dots.appendChild(b);
+      }
+
+      const dotEls = Array.from(dots.children);
+      function setActive(index){ dotEls.forEach((d,i)=> d.classList.toggle('active', i===index)); }
+      function currentIndex(){ return Math.round(track.scrollLeft / track.clientWidth); }
+      function scrollToIndex(i){ track.scrollTo({ left: i*track.clientWidth, behavior: 'smooth' }); }
+      setActive(0);
+
+      let ticking = false;
+      track.addEventListener('scroll', ()=>{
+        if(!ticking){
+          requestAnimationFrame(()=>{ setActive(currentIndex()); ticking=false; });
+          ticking = true;
+        }
+      });
+      const prev = document.querySelector('.gallery-nav.prev');
+      const next = document.querySelector('.gallery-nav.next');
+      if(prev) prev.addEventListener('click', ()=> scrollToIndex(Math.max(0, currentIndex()-1)));
+      if(next) next.addEventListener('click', ()=> scrollToIndex(Math.min(total-1, currentIndex()+1)));
+      window.addEventListener('resize', ()=> scrollToIndex(currentIndex()));
+    })();
+  </script>
+</body>
+</html>
